@@ -1,6 +1,23 @@
-# Java Moderno: prática na IDE
+# Java Moderno: do 8 ao 22 na prática
 
-Exercícios para fixar as features do Java 8 ao 22. Este projeto acompanha o resumão em `java-moderno/`. Cada arquivo traz:
+Exercícios para fixar as features do Java 8 ao 22.
+
+## O que tem aqui
+
+| Caminho | O que é |
+|---|---|
+| `src/main/java` | **os exercícios** (é aqui que você mexe) |
+| `src/test/java` | um teste por exercício |
+| `solucoes/` | gabarito, fora da compilação |
+| [`docs/RESUMO.md`](docs/RESUMO.md) | resumão de revisão, versão por versão (LTS em destaque) e conceitos avançados |
+| [`docs/guia.html`](docs/guia.html) | guia interativo: linha do tempo das versões, antes e depois, quiz. Baixe e abra no navegador |
+| [`referencia/`](referencia) | projeto separado com exemplos prontos de cada feature (38 testes) |
+
+Comece pelo `docs/RESUMO.md` da versão que vai praticar e depois resolva o arquivo de exercícios correspondente.
+
+## Exercícios
+
+Cada arquivo de exercício traz:
 
 1. **Um bloco de conceito** no topo, em comentário: o que é a feature, a API principal e as pegadinhas.
 2. **Um exemplo resolvido**, para ler, rodar e alterar.

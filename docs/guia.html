@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java 8 ao 22</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE everyday study: a revision card set, calm and dense
+   IDEA a release train map: versions as stations on a true time line, LTS as interchange stations
+   PICTURE the 2014-2024 line drawn to scale, the long gap after 8 and the six-month cadence visible; tap a station
+   COLOUR Java's own: coffee orange leads LTS, deep blue for the line and code, white ground; night blue-black
+   TYPE Barlow Condensed for titles and version numbers, Inter for text, JetBrains Mono for code
+   LAYOUT title and one-line summary, line map full width, station panel below (features left, code right); phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d151c);--ink:light-dark(#14202b,#e6edf2);--mut:light-dark(#566573,#9badbb);--or:light-dark(#d9640a,#f28a2e);--bl:light-dark(#0d5c8c,#5aaee0);--pan:light-dark(#f3f6f9,#15212b);--rule:light-dark(#d9e1e8,#263644);--code:light-dark(#0f2233,#091018);--codeink:#dce8f2;--ok:light-dark(#0f7a4a,#46c088);--bad:light-dark(#b3261e,#f07167)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:6px}
+h3{font-size:26px}
+p{margin:.4em 0}
+.lead{color:var(--mut);max-width:62ch;margin-top:10px}
+.lead b{color:var(--ink)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.fig{position:relative;height:170px;margin-top:18px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:"Barlow Condensed",sans-serif}
+.st{cursor:pointer}
+.st:focus{outline:none}
+.st:focus-visible circle{stroke:var(--ink);stroke-width:3}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px}
+.chips button{flex:none;font:600 16px "Barlow Condensed",sans-serif;min-width:44px;height:44px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;padding:0 12px}
+.chips button.lts{border-color:var(--or);color:var(--or)}
+.chips button[aria-pressed=true]{background:var(--bl);border-color:var(--bl);color:#fff}
+.chips button.lts[aria-pressed=true]{background:var(--or);border-color:var(--or)}
+button:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin-top:20px;padding-top:22px;border-top:2px solid var(--ink)}
+.vh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.vh .n{font:700 clamp(48px,7vw,64px)/1 "Barlow Condensed",sans-serif;color:var(--bl)}
+.vh .n.lts{color:var(--or)}
+.vh small{color:var(--mut);font-size:14px}
+.tag{font:600 13px Inter,sans-serif;padding:2px 8px;border-radius:4px;background:var(--or);color:#fff;white-space:nowrap}
+ul.f{list-style:none;padding:0;margin:14px 0 0}
+ul.f li{padding:9px 0;border-bottom:1px solid var(--rule)}
+ul.f b{display:block}
+ul.f span{color:var(--mut);font-size:15px}
+.pkg{font-size:14px;color:var(--mut);margin-top:12px}
+code{font-family:"JetBrains Mono",monospace;font-size:.9em;overflow-wrap:anywhere}
+.codebox{background:var(--code);color:var(--codeink);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.codebar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:13px;color:#9fb6c9;border-bottom:1px solid #22384a}
+.codebar button{font:500 13px Inter,sans-serif;background:transparent;color:#dce8f2;border:1px solid #35546c;border-radius:6px;padding:6px 10px;min-height:32px;cursor:pointer}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:13.5px/1.6 "JetBrains Mono",monospace}
+.k{color:#ff9d4d}.c{color:#7f9bb1}.s{color:#9ad18b}
+.alt{background:var(--pan)}
+.bb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.bb h4{margin:0 0 6px;font:600 14px Inter,sans-serif;color:var(--mut)}
+.bb .new h4{color:var(--or)}
+.why{margin-top:12px;max-width:80ch}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:16px}
+.q{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.q p{margin:0 0 10px;font-weight:500}
+.q button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;padding:10px 12px;margin-top:6px;min-height:44px;border-radius:8px;border:1px solid var(--rule);background:var(--pan);color:var(--ink);cursor:pointer}
+.q button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.q button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.q .ex{font-size:14px;color:var(--mut);margin-top:8px;display:none}
+.q.done .ex{display:block}
+.score{font:700 22px "Barlow Condensed",sans-serif;color:var(--or)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:14px}
+.steps div{border-top:3px solid var(--bl);padding-top:10px}
+.steps div:first-child{border-color:var(--or)}
+.foot{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.panel,.bb{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.st circle{transition:r .25s}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Java do 8 ao 22, estação por estação</h1>
+      <p class="lead">Dez anos de linguagem numa linha só. Depois do 8 vieram <b>três anos e meio de espera</b> e então uma versão a cada seis meses. As <b>LTS</b> (8, 11, 17, 21) são onde as empresas param, então são as que mais valem a revisão.</p>
+    </div>
+    <div class="legend"><span><i style="background:var(--or)"></i>LTS</span><span><i style="background:var(--bl)"></i>versão de 6 meses</span></div>
+  </div>
+  <div class="fig" id="fig"><svg id="map" role="img" aria-label="Linha do tempo das versões do Java de 2014 a 2024"></svg></div>
+  <div class="chips" id="chips" role="toolbar" aria-label="Escolher versão"></div>
+  <div class="panel" id="panel"></div>
+</div></section>
+
+<section class="band alt" id="antes-depois"><div class="wrap">
+  <h2>Antes e depois</h2>
+  <p class="lead">O mesmo problema escrito do jeito antigo e do jeito atual. Escolha um padrão.</p>
+  <div class="chips" id="bchips" role="toolbar" aria-label="Escolher padrão"></div>
+  <div class="bb">
+    <div><h4 id="oldh">Antes</h4><div class="codebox"><pre id="oldc"></pre></div></div>
+    <div class="new"><h4 id="newh">Depois</h4><div class="codebox"><pre id="newc"></pre></div></div>
+  </div>
+  <p class="why" id="why"></p>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+  <div class="top"><h2>Teste rápido</h2><span class="score" id="score">0 de 0</span></div>
+  <p class="lead">Responda antes de abrir o README. A explicação aparece depois da resposta.</p>
+  <div class="quiz" id="qs"></div>
+</div></section>
+
+<section class="band alt" id="roteiro"><div class="wrap">
+  <h2>Como revisar com o projeto</h2>
+  <div class="steps">
+    <div><h3>1. Rode tudo</h3><p><code>mvn test</code> (38 testes) e <code>mvn -q compile exec:java</code> para ver a saída de cada versão. Precisa de JDK 22 ou mais novo.</p></div>
+    <div><h3>2. Uma LTS por vez</h3><p>Leia a seção do README, abra o pacote (<code>java08</code>, <code>java11</code>, <code>java17</code>, <code>java21</code>) e quebre um teste de propósito para ver a mensagem.</p></div>
+    <div><h3>3. Avançado</h3><p><code>avancado/Generics</code> (PECS, bounds, type token, Resultado selado) e <code>avancado/Concorrencia</code> (LongAdder, Semaphore com virtual threads, timeout).</p></div>
+    <div><h3>4. Exercícios</h3><p>Seis no fim do README. O 3 (adicionar <code>Cripto</code> ao <code>Pagamento</code> selado) mostra na hora o valor do switch exaustivo.</p></div>
+  </div>
+  <p class="foot">Código em <code>java-moderno/</code> na pasta do projeto e no Drive, subpasta Java Moderno.</p>
+</div></section>
+
+<script>
+{
+const V=[
+ {v:8,d:2014.2,lts:1,ano:"março de 2014",p:"java08/Java8",f:[["Lambdas e interfaces funcionais","Function, Predicate, Supplier, Consumer; method references"],["Streams","filter, map, groupingBy, partitioningBy, toMap com merge, reduce"],["Optional","para retorno; map e orElse em vez de isPresent + get"],["java.time","LocalDate, ZonedDateTime, Instant, Period, Duration, imutáveis"],["Default e static em interface","evoluir interface sem quebrar implementações"],["CompletableFuture","supplyAsync, thenCombine, thenCompose, exceptionally"]],
+  c:`<span class="k">var</span> porCategoria = pedidos.stream()
+    .collect(groupingBy(Pedido::categoria,
+             summingDouble(Pedido::valor)));
+
+<span class="k">String</span> cat = buscar(pedidos, id)
+    .map(Pedido::categoria)
+    .orElse(<span class="s">"DESCONHECIDA"</span>);`},
+ {v:9,d:2017.7,ano:"setembro de 2017",p:"java11/Java9a11",f:[["Módulos (JPMS)","module-info.java; encapsula o próprio JDK"],["List.of, Set.of, Map.of","imutáveis e sem null"],["takeWhile, dropWhile, iterate com fim","streams que param no primeiro que falha"],["Optional.or, ifPresentOrElse, stream",""],["JShell e métodos private em interface","G1 passa a ser o GC padrão"]],
+  c:`<span class="k">var</span> cores = List.of(<span class="s">"azul"</span>, <span class="s">"verde"</span>);
+cores.add(<span class="s">"x"</span>);   <span class="c">// UnsupportedOperationException</span>
+
+Stream.iterate(1, n -> n <= 100, n -> n * 2)
+      .toList();  <span class="c">// [1, 2, 4, ... 64]</span>`},
+ {v:10,d:2018.2,ano:"março de 2018",p:"java11/Java9a11",f:[["var","inferência só para variável local; o tipo segue estático"],["List.copyOf, toUnmodifiableList","cópias imutáveis"]],
+  c:`<span class="k">var</span> contagem = <span class="k">new</span> TreeMap&lt;String, Integer&gt;();
+<span class="k">for</span> (<span class="k">var</span> c : texto.split(<span class="s">""</span>))
+    contagem.merge(c, 1, Integer::sum);`},
+ {v:11,d:2018.7,lts:1,ano:"setembro de 2018",p:"java11/Java9a11",f:[["HttpClient","HTTP/2, síncrono e assíncrono, sem dependência"],["String: isBlank, strip, lines, repeat","strip entende espaços Unicode"],["Files.readString / writeString",""],["Predicate.not, Optional.isEmpty",""],["java Arquivo.java","roda sem javac"],["Saem Java EE e CORBA","JAXB vira dependência externa"]],
+  c:`HttpRequest req = HttpRequest.newBuilder(uri)
+    .timeout(Duration.ofSeconds(5)).GET().build();
+client.sendAsync(req, BodyHandlers.ofString())
+      .thenApply(HttpResponse::body);
+
+texto.lines().map(String::strip)
+     .filter(Predicate.not(String::isBlank));`},
+ {v:12,d:2019.2,ano:"março de 2019",p:"java17/Java12a17",f:[["Collectors.teeing","dois coletores numa passada"],["Formato compacto de número","1,2 mil, 3 mi"]],c:`pedidos.stream().collect(teeing(
+    summingDouble(Pedido::valor), counting(),
+    (soma, qtd) -> soma / qtd));`},
+ {v:13,d:2019.7,ano:"setembro de 2019",p:"java17/Java12a17",f:[["Prévias","text blocks e switch expressions entram em preview"]],c:`<span class="c">// versão de transição: quase tudo em preview</span>`},
+ {v:14,d:2020.2,ano:"março de 2020",p:"java17/Java12a17",f:[["Switch expression","devolve valor, sem fall-through, yield em bloco"],["Helpful NullPointerException","diz qual parte da cadeia era null"]],
+  c:`<span class="k">String</span> tipo = <span class="k">switch</span> (dia) {
+    <span class="k">case</span> SAB, DOM -> <span class="s">"fim de semana"</span>;
+    <span class="k">case</span> SEX -> { <span class="k">yield</span> <span class="s">"quase"</span>; }
+    <span class="k">default</span> -> <span class="s">"útil"</span>;
+};`},
+ {v:15,d:2020.7,ano:"setembro de 2020",p:"java17/Java12a17",f:[["Text blocks","multilinha com \"\"\", indentação removida, formatted()"],["ZGC e Shenandoah prontos","pausas de milissegundos"]],
+  c:`<span class="k">String</span> json = <span class="s">"""
+    {
+      "id": %d,
+      "cliente": "%s"
+    }"""</span>.formatted(id, cliente);`},
+ {v:16,d:2021.2,ano:"março de 2021",p:"java17/Java12a17",f:[["Records","dados imutáveis com construtor compacto"],["instanceof com pattern","sem cast"],["Stream.toList()","mais curto e imutável"]],
+  c:`<span class="k">record</span> Dinheiro(<span class="k">long</span> centavos, String moeda) {
+  Dinheiro {
+    <span class="k">if</span> (centavos < 0) <span class="k">throw new</span> IllegalArgumentException();
+    moeda = moeda.toUpperCase();
+  }
+}
+<span class="k">if</span> (o <span class="k">instanceof</span> String s && !s.isBlank()) ...`},
+ {v:17,d:2021.7,lts:1,ano:"setembro de 2021",p:"java17/Java12a17",f:[["Sealed classes","hierarquia fechada com permits"],["Encapsulamento forte do JDK","sem --illegal-access"],["Base do Spring Boot 3","mínimo exigido"]],
+  c:`<span class="k">sealed interface</span> Pagamento
+    <span class="k">permits</span> Pix, Cartao, Boleto {}
+<span class="k">record</span> Pix(String chave) <span class="k">implements</span> Pagamento {}
+<span class="k">record</span> Cartao(String num, <span class="k">int</span> parcelas)
+    <span class="k">implements</span> Pagamento {}`},
+ {v:18,d:2022.2,ano:"março de 2022",p:"java21/Java18a21",f:[["UTF-8 padrão","em qualquer sistema operacional"],["jwebserver","servidor de arquivos estáticos"]],c:`$ jwebserver -p 8000   <span class="c"># serve a pasta atual</span>`},
+ {v:19,d:2022.7,ano:"setembro de 2022",p:"java21/Java18a21",f:[["ExecutorService é AutoCloseable","try-with-resources espera as tarefas"],["Prévias","virtual threads e record patterns"]],c:`<span class="k">try</span> (<span class="k">var</span> exec = Executors.newFixedThreadPool(4)) {
+    exec.submit(tarefa);
+}   <span class="c">// close() espera terminar</span>`},
+ {v:20,d:2023.2,ano:"março de 2023",p:"java21/Java18a21",f:[["Prévias","scoped values, record patterns, virtual threads"]],c:`<span class="c">// versão de preparação para o 21</span>`},
+ {v:21,d:2023.7,lts:1,ano:"setembro de 2023",p:"java21/Java18a21",f:[["Switch com pattern e record patterns","exaustivo sobre sealed, sem default; when; case null"],["Sequenced collections","getFirst, getLast, reversed, putFirst"],["Virtual threads","milhares de threads baratas para I/O"],["Generational ZGC",""],["Math.clamp, StringBuilder.repeat",""]],
+  c:`<span class="k">return switch</span> (p) {
+  <span class="k">case</span> Pix _ -> <span class="s">"0%"</span>;
+  <span class="k">case</span> Cartao(<span class="k">var</span> b, <span class="k">int</span> n) <span class="k">when</span> n > 1 -> <span class="s">"4%"</span>;
+  <span class="k">case</span> Cartao c -> <span class="s">"2%"</span>;
+  <span class="k">case</span> Boleto b -> <span class="s">"R$ 3,50"</span>;
+};
+<span class="k">try</span> (<span class="k">var</span> ex = Executors.newVirtualThreadPerTaskExecutor()) { ... }`},
+ {v:22,d:2024.2,ano:"março de 2024",p:"java22/Java22",f:[["Variáveis sem nome _","catch, lambda e patterns"],["Foreign Function & Memory","chama C sem JNI; memória fora do heap com Arena"],["Programa de vários .java sem compilar",""],["Em preview","gatherers, statements antes de super, void main(), structured concurrency"]],
+  c:`<span class="k">catch</span> (NumberFormatException _) { }
+
+MethodHandle strlen = linker.downcallHandle(
+    linker.defaultLookup().find(<span class="s">"strlen"</span>).orElseThrow(),
+    FunctionDescriptor.of(JAVA_LONG, ADDRESS));
+<span class="k">try</span> (Arena a = Arena.ofConfined()) {
+  <span class="k">long</span> n = (<span class="k">long</span>) strlen.invokeExact(a.allocateFrom(<span class="s">"Java"</span>));
+}`}
+];
+const B=[
+ {n:"Laço → stream",o:`Map&lt;String, Double&gt; m = <span class="k">new</span> HashMap&lt;&gt;();
+<span class="k">for</span> (Pedido p : pedidos) {
+  Double t = m.get(p.getCategoria());
+  <span class="k">if</span> (t == <span class="k">null</span>) t = 0.0;
+  m.put(p.getCategoria(), t + p.getValor());
+}`,w:`<span class="k">var</span> m = pedidos.stream().collect(
+  groupingBy(Pedido::categoria,
+             summingDouble(Pedido::valor)));`,v:"Java 8",y:"O laço diz como; o stream diz o quê. groupingBy com um coletor downstream é o GROUP BY + SUM do Java."},
+ {n:"null → Optional",o:`Pedido p = repo.buscar(id);
+<span class="k">if</span> (p != <span class="k">null</span> && p.getCliente() != <span class="k">null</span>)
+  <span class="k">return</span> p.getCliente().toUpperCase();
+<span class="k">return</span> <span class="s">"?"</span>;`,w:`<span class="k">return</span> repo.buscar(id)
+  .map(Pedido::cliente)
+  .map(String::toUpperCase)
+  .orElse(<span class="s">"?"</span>);`,v:"Java 8",y:"O tipo Optional obriga quem chama a tratar a ausência. Use em retorno, não em campo nem parâmetro."},
+ {n:"POJO → record",o:`<span class="k">public final class</span> Ponto {
+  <span class="k">private final int</span> x, y;
+  <span class="k">public</span> Ponto(<span class="k">int</span> x, <span class="k">int</span> y) { ... }
+  <span class="k">public int</span> getX() { ... }
+  <span class="c">// equals, hashCode, toString...</span>
+}`,w:`<span class="k">record</span> Ponto(<span class="k">int</span> x, <span class="k">int</span> y) {}`,v:"Java 16",y:"Record gera construtor, acessores, equals, hashCode e toString. A imutabilidade é rasa: copie listas no construtor compacto."},
+ {n:"cast → pattern",o:`<span class="k">if</span> (o <span class="k">instanceof</span> String) {
+  String s = (String) o;
+  <span class="k">return</span> s.length();
+}`,w:`<span class="k">if</span> (o <span class="k">instanceof</span> String s) {
+  <span class="k">return</span> s.length();
+}`,v:"Java 16",y:"O teste e o cast viram uma coisa só, e a variável só existe onde o teste passou."},
+ {n:"if/else → switch selado",o:`<span class="k">if</span> (p <span class="k">instanceof</span> Pix) <span class="k">return</span> <span class="s">"0%"</span>;
+<span class="k">else if</span> (p <span class="k">instanceof</span> Cartao) {
+  Cartao c = (Cartao) p;
+  <span class="k">return</span> c.parcelas() > 1 ? <span class="s">"4%"</span> : <span class="s">"2%"</span>;
+}
+<span class="k">throw new</span> IllegalStateException();`,w:`<span class="k">return switch</span> (p) {
+  <span class="k">case</span> Pix _ -> <span class="s">"0%"</span>;
+  <span class="k">case</span> Cartao(<span class="k">var</span> b, <span class="k">int</span> n)
+      <span class="k">when</span> n > 1 -> <span class="s">"4%"</span>;
+  <span class="k">case</span> Cartao c -> <span class="s">"2%"</span>;
+  <span class="k">case</span> Boleto b -> <span class="s">"R$ 3,50"</span>;
+};`,v:"Java 21",y:"Sem default: se alguém criar um novo Pagamento, o switch para de compilar. O erro aparece no build, não em produção."},
+ {n:"pool → virtual threads",o:`ExecutorService ex = Executors.newFixedThreadPool(200);
+<span class="k">try</span> {
+  <span class="k">for</span> (Req r : reqs) ex.submit(() -> chamarApi(r));
+} <span class="k">finally</span> { ex.shutdown(); }`,w:`<span class="k">try</span> (<span class="k">var</span> ex = Executors.newVirtualThreadPerTaskExecutor()) {
+  <span class="k">for</span> (Req r : reqs) ex.submit(() -> chamarApi(r));
+}`,v:"Java 21",y:"Para I/O, uma thread virtual por tarefa. Limite o recurso (conexões) com Semaphore, não o número de threads."},
+ {n:"concatenação → text block",o:`String sql = <span class="s">"SELECT id, cliente "</span> +
+  <span class="s">"FROM pedidos "</span> +
+  <span class="s">"WHERE valor > ?"</span>;`,w:`String sql = <span class="s">"""
+    SELECT id, cliente \\
+    FROM pedidos \\
+    WHERE valor > ?"""</span>;`,v:"Java 15",y:"A barra no fim da linha junta as linhas sem inserir quebra. Indentação comum é removida."},
+ {n:"get(size-1) → getLast",o:`String ultimo = lista.get(lista.size() - 1);
+String primeiro = lista.get(0);
+Collections.reverse(copia);`,w:`String ultimo = lista.getLast();
+String primeiro = lista.getFirst();
+<span class="k">var</span> invertida = lista.reversed(); <span class="c">// view</span>`,v:"Java 21",y:"Sequenced collections: List, Deque, LinkedHashSet e LinkedHashMap ganharam a mesma API de ponta."}
+];
+const Q=[
+ ["Em que versão chegaram os records como feature final?",["Java 14","Java 16","Java 17"],1,"Preview no 14 e 15, finais no 16. O 17 trouxe as sealed classes."],
+ ["List.of(\"a\", null) faz o quê?",["Cria a lista com null","Lança NullPointerException","Ignora o null"],1,"As fábricas do Java 9 não aceitam null, nem como elemento nem como chave."],
+ ["Por que um switch sobre interface sealed não precisa de default?",["O compilador sabe todos os subtipos e cobra cada um","default é proibido em switch","Porque records não podem ser null"],0,"É a exaustividade: um subtipo novo quebra a compilação no lugar certo."],
+ ["Virtual threads ajudam mais em qual cenário?",["Cálculo pesado de CPU","Muitas chamadas bloqueando em I/O","Reduzir uso de memória do heap"],1,"Ao bloquear, a thread virtual libera a thread do SO. Para CPU, o número de núcleos continua sendo o limite."],
+ ["Qual assinatura copia List<Integer> para List<Object>?",["copiar(List<T> o, List<T> d)","copiar(List<? super T> o, List<? extends T> d)","copiar(List<? extends T> o, List<? super T> d)"],2,"PECS: quem produz é extends, quem consome é super."],
+ ["Collectors.toMap com chave repetida e sem função de merge...",["Mantém o último","Lança IllegalStateException","Mantém o primeiro"],1,"Passe o terceiro argumento, por exemplo Math::max ou (a, b) -> a."],
+ ["O que é LTS hoje (fim de 2026)?",["8, 11, 17, 21 e 25","Só o 21","Todas as versões pares"],0,"Uma LTS a cada dois anos; a mais recente é o 25, de setembro de 2025."],
+ ["Para que serve _ no Java 22?",["Variável global","Marcar algo que existe mas não será usado","Separador de milhar"],1,"Em catch, lambda e patterns. (Separador de milhar com _ em literal já existe desde o 7.)"]
+];
+const $=id=>document.getElementById(id);
+let sel=21;
+const fig=$("fig"),svg=$("map");
+const draw=()=>{
+  const W=fig.clientWidth,H=fig.clientHeight,ml=26,mr=26,y=H*0.52,x0=2014,x1=2024.4;
+  const X=d=>ml+(d-x0)/(x1-x0)*(W-ml-mr),narrow=W<560;
+  let s=`<line x1="${ml-10}" y1="${y}" x2="${W-mr+10}" y2="${y}" stroke="var(--bl)" stroke-width="6" stroke-linecap="round"/>`;
+  for(let a=2014;a<=2024;a+=2)s+=`<text x="${X(a)}" y="${H-6}" text-anchor="middle" font-size="14" fill="var(--mut)">${a}</text>`;
+  const g1=X(2014.2)+26,g2=X(2017.7)-26;
+  if(g2-g1>60)s+=`<text x="${(g1+g2)/2}" y="${y-18}" text-anchor="middle" font-size="15" fill="var(--mut)">3,5 anos sem versão</text>`;
+  V.forEach(v=>{
+    const x=X(v.d),on=v.v===sel,r=v.lts?(narrow?10:14):(narrow?4:7),c=v.lts?"var(--or)":"var(--bl)";
+    const lbl=v.lts||!narrow||on||v.v===22;
+    s+=`<g class="st" tabindex="0" role="button" aria-label="Java ${v.v}" data-v="${v.v}">
+    <circle cx="${x}" cy="${y}" r="${on?r+5:r}" fill="${on?c:"var(--bg)"}" stroke="${c}" stroke-width="${v.lts?5:3}"/>
+    <circle cx="${x}" cy="${y}" r="22" fill="transparent"/>
+    ${lbl?`<text x="${x}" y="${v.v%2&&!v.lts&&!narrow?y+34:y-26}" text-anchor="middle" font-size="${v.lts?26:18}" font-weight="700" fill="${on?c:"var(--ink)"}">${v.v}</text>`:""}</g>`;
+  });
+  svg.innerHTML=s;
+};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+svg.addEventListener("click",e=>{const g=e.target.closest(".st");if(g)pick(+g.dataset.v)});
+svg.addEventListener("keydown",e=>{const g=e.target.closest(".st");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(+g.dataset.v)}});
+$("chips").innerHTML=V.map(v=>`<button type="button" id="c${v.v}" class="${v.lts?"lts":""}" data-v="${v.v}">${v.v}</button>`).join("");
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.v)});
+const plain=h=>{const t=document.createElement("div");t.innerHTML=h;return t.textContent};
+function pick(n){
+  sel=n;const v=V.find(x=>x.v===n);
+  for(const b of $("chips").children)b.setAttribute("aria-pressed",+b.dataset.v===n);
+  $("panel").innerHTML=`<div><div class="vh"><span class="n ${v.lts?"lts":""}">Java ${v.v}</span>${v.lts?'<span class="tag">LTS</span>':""}<small>${v.ano}</small></div>
+  <ul class="f">${v.f.map(f=>`<li><b>${f[0]}</b>${f[1]?`<span>${f[1]}</span>`:""}</li>`).join("")}</ul>
+  <p class="pkg">No projeto: <code>src/main/java/com/estudo/java/${v.p}.java</code></p></div>
+  <div class="codebox"><div class="codebar"><span>Exemplo</span><button type="button" id="copy">Copiar</button></div><pre>${v.c}</pre></div>`;
+  $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(plain(v.c));$("copy").textContent="Copiado"}catch(_){$("copy").textContent="Não deu para copiar"}};
+  draw();
+  try{localStorage.setItem("jm-v",n)}catch(_){}
+}
+$("bchips").innerHTML=B.map((b,i)=>`<button type="button" data-i="${i}">${b.n}</button>`).join("");
+function before(i){
+  const b=B[i];[...$("bchips").children].forEach((x,j)=>x.setAttribute("aria-pressed",j===i));
+  $("oldc").innerHTML=b.o;$("newc").innerHTML=b.w;$("newh").textContent="Depois ("+b.v+")";$("why").textContent=b.y;
+}
+$("bchips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)before(+b.dataset.i)});
+let ok=0,feitas=0;
+const esc=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("qs").innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><p>${esc(q[0])}</p>${q[1].map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join("")}<div class="ex">${esc(q[3])}</div></div>`).join("");
+$("qs").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const i=+b.dataset.q,box=$("q"+i);if(box.classList.contains("done"))return;
+  box.classList.add("done");feitas++;const certa=Q[i][2];if(+b.dataset.o===certa)ok++;else b.classList.add("no");
+  box.querySelectorAll("button")[certa].classList.add("ok");$("score").textContent=`${ok} de ${feitas}`;
+});
+let ini=21;try{const s=+localStorage.getItem("jm-v");if(V.some(v=>v.v===s))ini=s}catch(_){}
+pick(ini);before(4);
+}
+</script>
+</body>
+</html>
