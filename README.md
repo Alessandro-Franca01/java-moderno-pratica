@@ -38,6 +38,25 @@ Cada exercício tem um teste com o mesmo número (o 2.3, por exemplo, aparece co
 | `Ex09Generics` | PECS, bound recursivo, type token, método genérico, pilha genérica | — | 5 |
 | `Ex10Java22` | `_` em catch, lambda e pattern; FFM chamando `abs` da libc e memória fora do heap | 22 | 5 |
 
+## Trilha Kotlin para quem já sabe Java
+
+Trilha independente em [`kotlin-para-java/`](kotlin-para-java/README.md), com build Gradle próprio (não usa o `pom.xml` da raiz).
+
+| Módulo | Tema |
+|---|---|
+| `01-fundamentos` | Java → Kotlin: null safety, data class, sealed, extension functions, coleções |
+| `02-coroutines` | de `CompletableFuture` e virtual threads para coroutines e Flow |
+| `03-dsls-interop` | DSLs e Java e Kotlin no mesmo módulo |
+| `04-migracao-spring` | a mesma API Spring Boot em Java e em Kotlin |
+| `05-webflux-coroutines` | WebFlux, R2DBC e coroutines |
+
+```bash
+cd kotlin-para-java && ./gradlew test    # todos os testes (04 e 05 precisam de Docker)
+./gradlew :01-fundamentos:exercicios     # dentro de kotlin-para-java/; falha até você resolver
+```
+
+Mais detalhes no [README da trilha](kotlin-para-java/README.md) e no [guia publicado](https://claude.ai/artifact/5Vn3JVWUwphsf3dzAFKVDE).
+
 ## Como abrir
 
 Requisitos: **JDK 22 ou mais novo** (testado no 25) e Maven 3.9+.

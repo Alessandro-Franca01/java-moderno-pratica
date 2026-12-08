@@ -1,0 +1,22 @@
+# Bancos para rodar as APIs dos módulos 04 e 05 localmente (os testes usam Testcontainers e não precisam disto).
+#   docker compose up -d
+services:
+  postgres-biblioteca:          # módulo 04 (api-java na 8080 e api-kotlin na 8081 usam o mesmo banco)
+    image: postgres:18
+    container_name: estudo-kotlin-pg
+    environment:
+      POSTGRES_DB: biblioteca
+      POSTGRES_USER: estudo
+      POSTGRES_PASSWORD: estudo
+    ports:
+      - "5432:5432"
+
+  postgres-reativo:             # módulo 05 (WebFlux + R2DBC na 8082)
+    image: postgres:18
+    container_name: estudo-kotlin-pg-reativo
+    environment:
+      POSTGRES_DB: biblioteca_reativa
+      POSTGRES_USER: estudo
+      POSTGRES_PASSWORD: estudo
+    ports:
+      - "5433:5432"
