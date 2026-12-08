@@ -6,7 +6,8 @@
       "version": "25",
       "jdkDistro": "tem",
       "installMaven": "true"
-    }
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
   },
   "customizations": {
     "vscode": {
