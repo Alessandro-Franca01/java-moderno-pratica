@@ -1,0 +1,50 @@
+### Troque a porta: 8080 = api-java, 8081 = api-kotlin. As respostas devem ser idênticas.
+@base = http://localhost:8081
+
+### Listar livros
+GET {{base}}/livros
+
+### Filtrar por autor
+GET {{base}}/livros?autor=bloch
+
+### Buscar um livro
+GET {{base}}/livros/1
+
+### 404 com ProblemDetail
+GET {{base}}/livros/999
+
+### Criar livro
+POST {{base}}/livros
+Content-Type: application/json
+
+{"titulo": "Refactoring", "autor": "Martin Fowler", "isbn": "978-0134757599", "anoPublicacao": 2018}
+
+### Validação (400 com os campos)
+POST {{base}}/livros
+Content-Type: application/json
+
+{"titulo": "", "autor": "X", "isbn": "abc", "anoPublicacao": 1000}
+
+### Campo ausente: no Java chega null; no Kotlin o Jackson recusa (String não nula)
+POST {{base}}/livros
+Content-Type: application/json
+
+{"titulo": "Sem autor", "isbn": "978-0000000000", "anoPublicacao": 2020}
+
+### Emprestar
+POST {{base}}/livros/2/emprestimos
+Content-Type: application/json
+
+{"leitor": "Ana"}
+
+### Emprestar de novo (409)
+POST {{base}}/livros/2/emprestimos
+Content-Type: application/json
+
+{"leitor": "Bia"}
+
+### Devolver (troque o id)
+POST {{base}}/emprestimos/1/devolucao
+
+### Atrasados
+GET {{base}}/emprestimos/atrasados

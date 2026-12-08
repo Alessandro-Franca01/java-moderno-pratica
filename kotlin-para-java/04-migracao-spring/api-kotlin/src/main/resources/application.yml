@@ -1,0 +1,20 @@
+server:
+  port: 8081   # api-java usa 8080: dá para subir as duas e comparar as respostas
+
+spring:
+  application:
+    name: biblioteca-kotlin
+  datasource:
+    url: jdbc:postgresql://localhost:5432/biblioteca
+    username: estudo
+    password: estudo
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # o schema é do Flyway; o Hibernate só confere
+  flyway:
+    enabled: true
+
+biblioteca:
+  prazo-dias: 14
+  multa-por-dia: 2.00

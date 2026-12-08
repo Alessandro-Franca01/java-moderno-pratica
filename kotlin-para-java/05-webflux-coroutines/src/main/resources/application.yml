@@ -1,0 +1,13 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: biblioteca-reativa
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5433/biblioteca_reativa
+    username: estudo
+    password: estudo
+  sql:
+    init:
+      mode: always   # roda schema.sql e data.sql na subida (Flyway não tem driver R2DBC)

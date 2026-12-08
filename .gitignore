@@ -3,3 +3,6 @@ target/
 *.iml
 .vscode/
 out/
+kotlin-para-java/**/build/
+kotlin-para-java/.gradle/
+kotlin-para-java/.kotlin/

@@ -1,0 +1,27 @@
+@base = http://localhost:8082
+
+### Flow -> array JSON (streaming)
+GET {{base}}/livros
+
+### Filtro
+GET {{base}}/livros?autor=kotlin
+
+### suspend fun
+GET {{base}}/livros/1
+
+### Estatísticas (3 consultas em paralelo com async)
+GET {{base}}/livros/estatisticas
+
+### Criar (abra antes o /novidades em outro terminal: curl -N localhost:8082/livros/novidades)
+POST {{base}}/livros
+Content-Type: application/json
+
+{"titulo": "Spring Boot em Kotlin", "autor": "Equipe", "anoPublicacao": 2026, "avaliacao": 4.9}
+
+### Rota funcional (coRouter) com filtro
+GET {{base}}/v2/livros?minAvaliacao=4.6
+Accept: application/json
+
+### Rota funcional, id inválido (400)
+GET {{base}}/v2/livros/abc
+Accept: application/json
