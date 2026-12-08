@@ -70,6 +70,52 @@ Um ciclo sugerido para cada exercício:
 
 Ordem sugerida: 01 → 02 → 03 → 04 → 05 → 06 → 07 → 09 → 08 → 10. Deixe concorrência e FFM por último.
 
+## Comandos úteis
+
+Os comandos abaixo funcionam no PowerShell. Mantenha as aspas nos argumentos `-D...`: sem elas, o PowerShell pode quebrar o argumento.
+
+### Exemplos prontos (pasta `referencia/`)
+
+A partir da raiz do repositório, entre na pasta com `cd referencia`.
+
+| O que faz | Comando |
+|---|---|
+| Rodar o Java 8 sem Maven | `java src/main/java/com/estudo/java/java08/Java8.java` |
+| Rodar o Java 8 com Maven | `mvn -q compile exec:java "-Dexec.mainClass=com.estudo.java.java08.Java8"` |
+| Rodar todas as demos | `mvn -q compile exec:java` |
+| Rodar todos os testes | `mvn test` |
+| Testar só o Java 8 | `mvn test "-Dtest=Java8Test"` |
+
+Outras versões:
+
+```powershell
+java src/main/java/com/estudo/java/java11/Java9a11.java
+java src/main/java/com/estudo/java/java17/Java12a17.java
+java src/main/java/com/estudo/java/java21/Java18a21.java
+java src/main/java/com/estudo/java/java22/Java22.java
+```
+
+O `Java22` mostra avisos (`WARNING`) sobre acesso nativo. São esperados e não impedem a execução.
+
+### Exercícios (raiz do repositório)
+
+| O que faz | Comando |
+|---|---|
+| Todos os exercícios | `mvn test` |
+| Um arquivo | `mvn test "-Dtest=Ex02StreamsTest"` |
+| Um exercício | `mvn test "-Dtest=Ex02StreamsTest#ex3"` |
+| Conferir o gabarito | `mvn clean test -Psolucoes` |
+
+### Gerais
+
+| O que faz | Comando |
+|---|---|
+| Ver a versão do Java usada | `java -version` |
+| Apagar os compilados e testar do zero | `mvn clean test` |
+| Experimentar um trecho de código | `jshell` (para sair: `/exit`) |
+
+Se o Maven disser que `JAVA_HOME` não está definido corretamente, aponte a variável para a pasta de um JDK 22 ou mais novo e reabra o terminal (no VS Code, feche todas as janelas).
+
 ## Gabarito
 
 A pasta `solucoes/` tem os mesmos arquivos já resolvidos. Ela fica fora do código compilado por padrão, então a IDE mostra os arquivos como texto comum, sem conflito de classes. O perfil `-Psolucoes` troca a pasta de código para o gabarito. Ele serve para provar que os testes estão certos e para comparar com a sua versão.
